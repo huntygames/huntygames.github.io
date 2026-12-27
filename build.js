@@ -8,6 +8,7 @@ const fs = require('fs'), path = require('path');
 const GAMES = [
   { img: 'skip-it', name: 'Skip It!', color: '#1f7f88', en: 'Throw a stone and tap at every bounce.', pl: 'Rzuć kamień i stukaj przy każdym odbiciu.' },
   { img: 'swing-and-wreck', name: 'Swing & Wreck', color: '#c8390f', en: 'Swing the ball, knock the house down.', pl: 'Rozbujaj kulę i zburz cały dom.' },
+  { img: 'cliffbrake', name: 'Cliffbrake', color: '#7b3f98', early: true, en: 'Brake at the very edge of the cliff.', pl: 'Zahamuj na samej krawędzi klifu.' },
   { img: 'snowball-smash', name: 'Snowball Smash', color: '#2f50c8', en: 'Roll downhill, grow and smash it all.', pl: 'Tocz się w dół, rośnij i rozbijaj wszystko.' },
   { img: 'wonky-floors', name: 'Wonky Floors', color: '#2c7544', en: 'Stack the floors before they topple.', pl: 'Układaj piętra, zanim wieża runie.' },
 ];
@@ -17,7 +18,7 @@ const T = {
     home: './', other: 'pl/', otherName: 'Polski', games: 'Games', contact: 'Contact', privacy: 'Privacy policy',
     title: 'Hunty Games', desc: 'Hunty Games is a one-person studio from Poland making small, quick mobile games.',
     h1: 'Small games for spare minutes', lead: 'Hunty Games is a one-person studio from Poland. Easy to start, over in a minute, hard to put down.',
-    soon: 'Coming to Google Play', shot: n => `${n}: start screen`,
+    soon: 'Coming to Google Play', early: 'Coming soon', shot: n => `${n}: start screen`,
     aboutH: 'One person, one arcade', about: ['Every game here is made by Hunty, also known as Tomasz Kula. Each one has a single idea and one simple control, so you can play it on the bus or in a queue.', 'All games are in English and Polish.'],
     contactH: 'Write to me', contactP: 'Found a bug, have an idea or want to work together?',
     policy: {
@@ -41,7 +42,7 @@ const T = {
     home: './', other: '../', otherName: 'English', games: 'Gry', contact: 'Kontakt', privacy: 'Polityka prywatności',
     title: 'Hunty Games', desc: 'Hunty Games to jednoosobowe studio z Polski, które robi małe, szybkie gry mobilne.',
     h1: 'Małe gry na wolną chwilę', lead: 'Hunty Games to jednoosobowe studio z Polski. Zaczynasz od razu, kończysz po minucie i chcesz jeszcze raz.',
-    soon: 'Wkrótce w Google Play', shot: n => `${n}: ekran startowy`,
+    soon: 'Wkrótce w Google Play', early: 'Wkrótce', shot: n => `${n}: ekran startowy`,
     aboutH: 'Jeden człowiek, jeden salon gier', about: ['Wszystkie gry robi tu Hunty, czyli Tomasz Kula. Każda ma jeden pomysł i jedno proste sterowanie, więc zagrasz w autobusie albo w kolejce.', 'Wszystkie gry są po polsku i po angielsku.'],
     contactH: 'Napisz do mnie', contactP: 'Coś nie działa, masz pomysł albo chcesz coś zrobić razem?',
     policy: {
@@ -93,7 +94,7 @@ ${content}
 
 function home(lang) {
   const t = T[lang], root = lang === 'en' ? '' : '../';
-  const cabs = GAMES.map(g => `<li class="cab" style="--c:${g.color}"><h2>${esc(g.name)}</h2><img src="${root}img/${g.img}.webp" width="720" height="720" alt="${esc(t.shot(g.name))}"><div class="desk"><i></i></div><div class="base"><p>${g[lang]}</p><span class="soon">${t.soon}</span></div></li>`).join('\n');
+  const cabs = GAMES.map(g => `<li class="cab" style="--c:${g.color}"><h2>${esc(g.name)}</h2><img src="${root}img/${g.img}.webp" width="720" height="720" alt="${esc(t.shot(g.name))}"><div class="desk"><i></i></div><div class="base"><p>${g[lang]}</p><span class="soon">${g.early ? t.early : t.soon}</span></div></li>`).join('\n');
   return page(lang, 'index.html', t.title, t.desc, '', `<main>
 <div class="wrap"><div class="intro"><h1>${t.h1}</h1><p>${t.lead}</p></div></div>
 <section class="room" id="games" aria-label="${t.games}"><div class="wrap"><ul class="row">
